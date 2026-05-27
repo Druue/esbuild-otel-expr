@@ -1,3 +1,5 @@
+import "../instrumentation.js";
+
 import { drizzle } from "drizzle-orm/node-postgres";
 import { trace } from "@opentelemetry/api";
 
