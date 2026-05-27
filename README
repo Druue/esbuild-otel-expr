@@ -1,0 +1,217 @@
+## Steps
+1. `pnpm db:up` -- this also seeds the db with some dummy data
+2. `pnpm repro` -- builds the project and then starts a server
+3. hit http://localhost:3000 and you should see something like the following
+
+
+```sh
+db api request received
+{
+  resource: {
+    attributes: {
+      'service.name': 'esbuild-otel-repro',
+      'deployment.environment.name': 'development',
+      'process.runtime.name': 'nodejs',
+      'vercel.runtime': 'nodejs'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: '4a10a627b6e63e97abde8cae595db688',
+  parentId: undefined,
+  traceState: undefined,
+  name: 'pg.connect',
+  id: '28f509b431cb9e80',
+  kind: 2,
+  timestamp: 1779916373752000,
+  duration: 14601.875,
+  attributes: {
+    'db.system': 'postgresql',
+    'db.name': 'repro',
+    'db.connection_string': 'postgresql://localhost:5433/repro',
+    'db.user': 'repro',
+    'net.peer.name': 'localhost',
+    'net.peer.port': 5433,
+    'operation.name': 'opentelemetry_instrumentation-pg.client'
+  },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+{
+  resource: {
+    attributes: {
+      'service.name': 'esbuild-otel-repro',
+      'deployment.environment.name': 'development',
+      'process.runtime.name': 'nodejs',
+      'vercel.runtime': 'nodejs'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: '4a10a627b6e63e97abde8cae595db688',
+  parentId: undefined,
+  traceState: undefined,
+  name: 'pg-pool.connect',
+  id: 'eea2f8fbb728b435',
+  kind: 2,
+  timestamp: 1779916373750000,
+  duration: 17007,
+  attributes: {
+    'db.postgresql.idle.timeout.millis': 10000,
+    'db.system': 'postgresql',
+    'db.name': 'repro',
+    'db.connection_string': 'postgres://localhost:5433/repro',
+    'net.peer.name': 'localhost',
+    'net.peer.port': 5433,
+    'db.user': 'repro',
+    'operation.name': 'opentelemetry_instrumentation-pg.client'
+  },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+{
+  resource: {
+    attributes: {
+      'service.name': 'esbuild-otel-repro',
+      'deployment.environment.name': 'development',
+      'process.runtime.name': 'nodejs',
+      'vercel.runtime': 'nodejs'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: '4a10a627b6e63e97abde8cae595db688',
+  parentId: undefined,
+  traceState: undefined,
+  name: 'pg.query:SELECT repro',
+  id: '1385121573bf02a3',
+  kind: 2,
+  timestamp: 1779916373768000,
+  duration: 2313.833,
+  attributes: {
+    'db.system': 'postgresql',
+    'db.name': 'repro',
+    'db.connection_string': 'postgresql://localhost:5433/repro',
+    'db.user': 'repro',
+    'net.peer.name': 'localhost',
+    'net.peer.port': 5433,
+    'db.statement': 'select "name", "email" from "users_table"',
+    'operation.name': 'opentelemetry_instrumentation-pg.client'
+  },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+query complete { row_count: 3 }
+{
+  resource: {
+    attributes: {
+      'service.name': 'esbuild-otel-repro',
+      'deployment.environment.name': 'development',
+      'process.runtime.name': 'nodejs',
+      'vercel.runtime': 'nodejs'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: '9523ab2174592d8bd05e7262430e7dce',
+  parentId: undefined,
+  traceState: undefined,
+  name: 'esot.db',
+  id: '213d54d824c813e1',
+  kind: 0,
+  timestamp: 1779916373749000,
+  duration: 23365.584,
+  attributes: { method: 'GET', 'operation.name': 'custom-tracer' },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+db api request received
+{
+  resource: {
+    attributes: {
+      'service.name': 'esbuild-otel-repro',
+      'deployment.environment.name': 'development',
+      'process.runtime.name': 'nodejs',
+      'vercel.runtime': 'nodejs'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: 'b7cba7d6a9b898037bad3ccb7a5b4550',
+  parentId: undefined,
+  traceState: undefined,
+  name: 'pg-pool.connect',
+  id: '437e8ce01fea3fd0',
+  kind: 2,
+  timestamp: 1779916373817000,
+  duration: 290.041,
+  attributes: {
+    'db.postgresql.idle.timeout.millis': 10000,
+    'db.system': 'postgresql',
+    'db.name': 'repro',
+    'db.connection_string': 'postgres://localhost:5433/repro',
+    'net.peer.name': 'localhost',
+    'net.peer.port': 5433,
+    'db.user': 'repro',
+    'operation.name': 'opentelemetry_instrumentation-pg.client'
+  },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+{
+  resource: {
+    attributes: {
+      'service.name': 'esbuild-otel-repro',
+      'deployment.environment.name': 'development',
+      'process.runtime.name': 'nodejs',
+      'vercel.runtime': 'nodejs'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: 'b7cba7d6a9b898037bad3ccb7a5b4550',
+  parentId: undefined,
+  traceState: undefined,
+  name: 'pg.query:SELECT repro',
+  id: '7a3a8af7c49ac789',
+  kind: 2,
+  timestamp: 1779916373818000,
+  duration: 1560.542,
+  attributes: {
+    'db.system': 'postgresql',
+    'db.name': 'repro',
+    'db.connection_string': 'postgresql://localhost:5433/repro',
+    'db.user': 'repro',
+    'net.peer.name': 'localhost',
+    'net.peer.port': 5433,
+    'db.statement': 'select "name", "email" from "users_table"',
+    'operation.name': 'opentelemetry_instrumentation-pg.client'
+  },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+query complete { row_count: 3 }
+{
+  resource: {
+    attributes: {
+      'service.name': 'esbuild-otel-repro',
+      'deployment.environment.name': 'development',
+      'process.runtime.name': 'nodejs',
+      'vercel.runtime': 'nodejs'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: '521eb52a185fc44487d9bf9bb4ed5c56',
+  parentId: undefined,
+  traceState: undefined,
+  name: 'esot.db',
+  id: 'af08bb9e680fd769',
+  kind: 0,
+  timestamp: 1779916373817000,
+  duration: 2801.958,
+  attributes: { method: 'GET', 'operation.name': 'custom-tracer' },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+```
